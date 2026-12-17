@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SRLI_REMOTE
+Comment=Zero-client remote desktop over Tailscale
+Exec=/usr/bin/srl_remote panel
+Icon=srl_remote
+Terminal=false
+Categories=Network;RemoteAccess;
