@@ -1,0 +1,31 @@
+{
+  "version": "2.2.0",
+  "pubDate": "2026-12-18",
+  "notes": "SRLI_REMOTE 2.2.0",
+  "platforms": {
+    "windows-x64-setup": {
+      "version": "2.2.0",
+      "urls": [
+        "https://github.com/m4xcrk/SRLI_REMOTE/releases/download/v2.2.0/SRLI_REMOTE-2.2.0-windows-x64-setup.exe",
+        "https://github.com/m4xcrk/SRLI_REMOTE/releases/download/releases/v2.2.0/SRLI_REMOTE-2.2.0-windows-x64-setup.exe"
+      ],
+      "sha256": "b91d74b04565066fa7d779eed50386d9c8fe6db332d49c528a2c195911df52de"
+    },
+    "windows-x64": {
+      "version": "2.2.0",
+      "urls": [
+        "https://github.com/m4xcrk/SRLI_REMOTE/releases/download/v2.2.0/SRLI_REMOTE-2.2.0-windows-x64.zip",
+        "https://github.com/m4xcrk/SRLI_REMOTE/releases/download/releases/v2.2.0/SRLI_REMOTE-2.2.0-windows-x64.zip"
+      ],
+      "sha256": "247abc2b9a74532aefcf3a2d627e3d4791dba285003a537ad02c167026eb11c0"
+    },
+    "linux-arch-x86_64": {
+      "version": "2.2.0",
+      "urls": [
+        "https://github.com/m4xcrk/SRLI_REMOTE/releases/download/v2.2.0/srl_remote-2.2.0-1-x86_64.pkg.tar.zst",
+        "https://github.com/m4xcrk/SRLI_REMOTE/releases/download/releases/v2.2.0/srl_remote-2.2.0-1-x86_64.pkg.tar.zst"
+      ],
+      "sha256": "0635bf60824f6eca13be26863056537efe2c76b19d7825d020f42200ba1aafef"
+    }
+  }
+}
