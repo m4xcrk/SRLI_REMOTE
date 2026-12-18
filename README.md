@@ -8,21 +8,19 @@
 
 **The fastest remote desktop. 0.5 MB native host (macOS · Windows · Omarchy), ultra-low-latency, butter smooth, over Tailscale & LAN.**
 
-<br /><br />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.svg" />
-  <img src="docs/assets/hero-dark.svg" width="900" alt="SRLI_REMOTE: under-0.5 MB native macOS, Windows, and Omarchy (Arch Linux · Hyprland) remote desktop host streaming 120fps hardware HEVC via P2P WebRTC to any browser over Tailscale or LAN" />
-</picture>
-
-</div>
-
 <br />
 
-> Every modern browser already decodes hardware HEVC over WebRTC. Your devices already share an encrypted WireGuard tunnel. Yet remote desktop software still demands 100 MB Electron clients, cloud accounts, and third-party relays.
->
-> **SRLI_REMOTE is the missing 0.5 MB native host.** Install it on macOS, Windows, or Omarchy (Arch Linux · Hyprland), open a link or scan a QR code on any desktop, iPad, or phone, and your screen is right there - at up to 120fps, peer-to-peer.
+<sub>
+<b>English</b> ·
+<a href="docs/i18n/README.zh-CN.md">简体中文</a> ·
+<a href="docs/i18n/README.zh-TW.md">繁體中文</a> ·
+<a href="docs/i18n/README.ja.md">日本語</a> ·
+<a href="docs/i18n/README.ko.md">한국어</a> ·
+<a href="docs/i18n/README.de.md">Deutsch</a> ·
+<a href="docs/i18n/README.fr.md">Français</a> ·
+<a href="docs/i18n/README.es.md">Español</a> ·
+<a href="docs/i18n/README.pt.md">Português</a>
+</sub>
 
 <br />
 
@@ -50,6 +48,38 @@ Or, if you prefer the traditional way:
 
 <br />
 
+## Under the Hood
+
+### Architecture
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/arch-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/arch-light.svg" />
+  <img src="docs/assets/arch-dark.svg" width="700" alt="SRLI_REMOTE zero-relay P2P architecture: any browser connects directly to the macOS, Windows, or Omarchy host via WebRTC DTLS/SRTP over Tailscale WireGuard or LAN with no cloud server" />
+</picture>
+</div>
+
+<br />
+
+SRLI_REMOTE is a custom pure-C WebRTC engine (`TailRTC`) that replaces Google's multi-megabyte `libwebrtc` with a small C11 stack supporting hardware HEVC/H.264 video (`VideoToolbox`, NVENC, AMF, QuickSync, VA-API), Opus audio (Apple `AudioToolbox` on macOS, in-tree `TailOpus` on Windows & Linux), congestion control, and data channels. Brings the signed macOS `.dmg` down to **`0.52 MB`**.
+
+### Stack
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/stack-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/stack-light.svg" />
+  <img src="docs/assets/stack-dark.svg" width="700" alt="SRLI_REMOTE zero-framework native stack: ScreenCaptureKit, DXGI, and Hyprland capture; VideoToolbox, NVENC/AMF/QSV, and VA-API HEVC encoding; and custom TailRTC without Electron or Qt" />
+</picture>
+</div>
+
+<br />
+
+Zero-framework native hosts written directly against OS APIs: pure AppKit and `Network.framework` on macOS, pure Win32/Direct2D and Winsock2 on Windows (`0.49 MB` installer), and pure C11 Wayland Hub UI, PipeWire audio, Wayland input/clipboard, automatic display wake & sleep inhibit, and Wake-on-LAN on Omarchy (`Arch Linux · Hyprland`, `262 KB` `.pkg.tar.zst` package). No WebView, no FFmpeg, and no bundled runtime DLLs.
+
+<br />
+
 ## CLI & AI Agents
 
 macOS, Windows, and Omarchy ship a clean `srl_remote` CLI with plain-text output for humans and AI agents (see [SKILL.md](SKILL.md)):
@@ -61,6 +91,8 @@ srl_remote wake <peer|mac>                                 # Wake a sleeping pee
 srl_remote display add --width 1920 --height 1080 --hidpi  # Create a 2x HiDPI virtual display (macOS)
 srl_remote stop                                            # Stop host (Omarchy: systemctl --user stop srl_remote-host.service)
 ```
+
+<br />
 
 <details>
 <summary><b>Build from source &amp; development</b></summary>
@@ -90,7 +122,6 @@ See **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)** for Apple notarization (`maco
 ## Support
 
 If SRLI_REMOTE replaced a paid remote desktop subscription or saved you a headache, consider supporting ongoing development:
-
 
 ---
 
