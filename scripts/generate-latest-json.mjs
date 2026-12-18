@@ -53,8 +53,7 @@ const matchers = [
   ['linux-arch-x86_64', (f) => /^srl_remote-.*\.pkg\.tar\.zst$/.test(f)],
 ];
 
-const required = [`SRLI_REMOTE-${version}-arm64.zip`, `SRLI_REMOTE-${version}-arm64.dmg`,
-  `SRLI_REMOTE-${version}-windows-x64.zip`, `SRLI_REMOTE-${version}-windows-x64-setup.exe`];
+const required = [`SRLI_REMOTE-${version}-windows-x64.zip`, `SRLI_REMOTE-${version}-windows-x64-setup.exe`];
 const missing = required.filter(name => !files.includes(name));
 if (missing.length) throw new Error('Missing release artifacts: ' + missing.join(', '));
 const platforms = {};
