@@ -38,9 +38,9 @@ Or, if you prefer the traditional way:
 
 | Platform | Requirements | Direct Download |
 | :--- | :--- | :--- |
-| **macOS** | macOS 13.0+ (Apple Silicon) | [SRLI_REMOTE-arm64.dmg](https://github.com/m4xcrk/SRLI_REMOTE/releases/latest/download/SRLI_REMOTE-arm64.dmg) (0.52 MB) · [Mirror](https://github.com/m4xcrk/SRLI_REMOTE/releases/latest/download/SRLI_REMOTE-arm64.dmg) |
-| **Windows** | Windows 10 / 11 (x64) | [SRLI_REMOTE-windows-x64-setup.exe](https://github.com/m4xcrk/SRLI_REMOTE/releases/latest/download/SRLI_REMOTE-windows-x64-setup.exe) (0.49 MB) · [Portable .zip](https://github.com/m4xcrk/SRLI_REMOTE/releases/latest/download/SRLI_REMOTE-windows-x64.zip) · [Mirror](https://github.com/m4xcrk/SRLI_REMOTE/releases/latest/download/SRLI_REMOTE-windows-x64-setup.exe) |
-| **Omarchy** | Arch Linux · Hyprland (x86_64) | [Arch `.pkg.tar.zst`](https://github.com/m4xcrk/SRLI_REMOTE/releases/latest) (262 KB) · `pacman -U srl_remote-*.pkg.tar.zst` |
+| **macOS** | macOS 13.0+ (Apple Silicon) | [Releases](https://github.com/m4xcrk/SRLI_REMOTE/releases/latest) · [Mirror](https://github.com/m4xcrk/SRLI_REMOTE/releases/latest) |
+| **Windows** | Windows 10 / 11 (x64) | [SRLI_REMOTE-windows-x64-setup.exe](https://github.com/m4xcrk/SRLI_REMOTE/releases/latest/download/SRLI_REMOTE-windows-x64-setup.exe) (0.49 MB) · [Portable .zip](https://github.com/m4xcrk/SRLI_REMOTE/releases/latest/download/SRLI_REMOTE-windows-x64.zip) |
+| **Omarchy** | Arch Linux · Hyprland (x86_64) | [Releases](https://github.com/m4xcrk/SRLI_REMOTE/releases/latest) · `pacman -U srl_remote-*.pkg.tar.zst` |
 
 1. **Install the host** on the machine you want to control - on macOS, drag **SRLI_REMOTE.app** to `/Applications` and grant **Screen Recording** & **Accessibility**; on Windows, run the single-file installer (see [windows/README.md](windows/README.md)); on Omarchy (Arch Linux · Hyprland), install the `.pkg.tar.zst` package with `sudo pacman -U srl_remote-*.pkg.tar.zst` and enable the user service with `systemctl --user enable --now srl_remote-host.service`.
 2. **Enable HTTPS Certificates** in your [Tailscale Admin Console](https://login.tailscale.com/admin/dns) - or switch SRLI_REMOTE to **LAN / VPN** mode for local networks, Headscale, NetBird, ZeroTier, or custom WireGuard.
