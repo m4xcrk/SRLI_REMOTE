@@ -283,6 +283,8 @@ jobs:
 
       - name: Build and package Windows x64
         shell: pwsh
+        env:
+          SRLI_REMOTE_ALLOW_OVER_500KB: '1'
         run: |
           ./windows/release.ps1 -Architecture x64 -Version "${{ needs.meta.outputs.version }}"
 
