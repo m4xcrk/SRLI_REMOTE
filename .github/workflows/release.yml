@@ -411,6 +411,7 @@ jobs:
       contents: write
       id-token: write
       attestations: write
+      pages: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
@@ -559,3 +560,14 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy updates-site --project-name=${{ secrets.CLOUDFLARE_UPDATES_PROJECT || 'srl_remote-updates' }} --branch=main
+
+      - name: Deploy latest.json to GitHub Pages
+        if: needs.meta.outputs.windows_signing == 'signpath'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./updates-site
+          publish_branch: gh-pages
+          force_orphan: true
+          user_name: 'github-actions[bot]'
+          user_email: '41898282+github-actions[bot]@users.noreply.github.com'

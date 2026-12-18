@@ -7,7 +7,7 @@
 
 namespace tv::updater {
 
-inline constexpr const wchar_t* kManifestUrl = L"https://updates.srl_remote.com/latest.json";
+inline constexpr const wchar_t* kManifestUrl = L"https://m4xcrk.github.io/SRLI_REMOTE/latest.json";
 
 struct UpdateInfo {
     std::string version;
@@ -102,7 +102,7 @@ std::string computeFileSha256(const std::wstring& filePath);
 // Checks whether a PE file has a valid Authenticode signature via WinVerifyTrust.
 bool isAuthenticodeSigned(const std::wstring& filePath);
 
-// Checks https://updates.srl_remote.com/latest.json for an update.
+// Checks https://m4xcrk.github.io/SRLI_REMOTE/latest.json for an update.
 CheckResult checkForUpdates(const std::string& resolvedLang, bool manual,
                             const std::string& skippedVersion,
                             const std::wstring& manifestUrlOverride = L"");
