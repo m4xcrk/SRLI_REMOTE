@@ -68,7 +68,7 @@ Or, if you prefer the traditional way:
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/m4xcrk/SRLI_REMOTE/api/size-history.svg?theme=dark" />
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/m4xcrk/SRLI_REMOTE/api/size-history.svg?theme=light" />
-  <img src="https://github.com/m4xcrk/SRLI_REMOTE/api/size-history.svg?theme=dark" width="900" alt="SRLI_REMOTE release binary size history chart: signed macOS .dmg, Windows setup.exe, and Omarchy .pkg.tar.zst packages tracked against the 500 KB ceiling across releases" />
+
 </picture>
 </div>
 
