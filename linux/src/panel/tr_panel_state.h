@@ -7,7 +7,7 @@
 #include "wol/tr_wol.h"
 
 #ifndef SRLI_REMOTE_VERSION
-#define SRLI_REMOTE_VERSION "2.0.0"
+#define SRLI_REMOTE_VERSION "2.1.0"
 #endif
 
 typedef enum {

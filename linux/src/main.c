@@ -24,7 +24,7 @@
 #include <unistd.h>
 
 #ifndef SRLI_REMOTE_VERSION
-#define SRLI_REMOTE_VERSION "2.0.0"
+#define SRLI_REMOTE_VERSION "2.1.0"
 #endif
 
 static volatile sig_atomic_t g_stop = 0;

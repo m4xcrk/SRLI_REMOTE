@@ -156,7 +156,7 @@ target_include_directories(srl_remote PRIVATE
   "${CMAKE_CURRENT_BINARY_DIR}"
 )
 if(NOT DEFINED SRLI_REMOTE_VERSION)
-  set(SRLI_REMOTE_VERSION "2.0.0")
+  set(SRLI_REMOTE_VERSION "2.1.0")
 endif()
 target_compile_definitions(srl_remote PRIVATE
   SRLI_REMOTE_VERSION="${SRLI_REMOTE_VERSION}"
