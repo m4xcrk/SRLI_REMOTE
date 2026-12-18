@@ -3,76 +3,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SRLI_REMOTE</title>
+<title>SRLI_REMOTE — Fast remote desktop</title>
 <style>
+  :root {
+    --bg: #0a0a0b;
+    --surface: #111113;
+    --surface-hover: #17171a;
+    --border: #262627;
+    --border-hover: #3a3a3c;
+    --text: #e8e8ea;
+    --text-dim: #a8a8ab;
+    --text-muted: #666668;
+    --accent: #63b3ed;
+    --accent-hover: #7cc3f2;
+    --accent-glow: rgba(99, 179, 237, 0.15);
+    --radius: 12px;
+    --shadow: 0 20px 40px -10px rgba(0,0,0,0.6);
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background: #0a0a0b;
-    color: #e8e8ea;
-    line-height: 1.5;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
-  a { color: #63b3ed; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+
+  /* Header */
   header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 24px 0;
-    border-bottom: 1px solid #262627;
+    padding: 40px 0 32px;
+    border-bottom: 1px solid var(--border);
   }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.5px; }
-  .logo img { width: 32px; height: 32px; border-radius: 6px; }
-  nav a { color: #9a9a9c; margin-left: 24px; font-size: 0.9rem; }
-  nav a:hover { color: #e8e8ea; }
+  .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.35rem; letter-spacing: -0.5px; }
+  .logo img { width: 34px; height: 34px; border-radius: 8px; }
+  nav { margin-left: auto; }
+  nav a { color: var(--text-dim); margin-left: 28px; font-size: 0.9rem; font-weight: 500; }
 
-  .hero { padding: 72px 0 64px; text-align: center; }
-  .hero h1 { font-size: 3rem; line-height: 1.12; letter-spacing: -1px; margin-bottom: 20px; }
-  .hero p { font-size: 1.15rem; color: #a8a8ab; max-width: 640px; margin: 0 auto 32px; line-height: 1.6; }
+  /* Hero */
+  .hero { padding: 96px 0 112px; text-align: center; }
+  .hero .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; padding: 6px 14px; border: 1px solid var(--accent-glow); border-radius: 20px; background: var(--accent-glow); }
+  .hero h1 { font-size: 3.5rem; line-height: 1.08; letter-spacing: -1.5px; margin-bottom: 28px; font-weight: 800; }
+  .hero p { font-size: 1.25rem; color: var(--text-dim); max-width: 700px; margin: 0 auto 48px; line-height: 1.7; }
+  .hero img { max-width: 100%; width: 1000px; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }
 
-  .download-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 40px; }
+  /* Intro / quote */
+  .intro { padding: 80px 0 64px; text-align: center; }
+  .intro .quote {
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    max-width: 820px;
+    margin: 0 auto 40px;
+    font-style: italic;
+    line-height: 1.8;
+    border-left: 4px solid var(--accent);
+    padding-left: 24px;
+    text-align: left;
+  }
+
+  /* Downloads */
+  .downloads { padding: 96px 0; border-top: 1px solid var(--border); }
+  .downloads h2 { font-size: 2rem; margin-bottom: 40px; letter-spacing: -0.5px; }
+  .download-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
   .download-card {
-    border: 1px solid #262627;
-    border-radius: 10px;
-    padding: 24px;
-    background: #111113;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    background: var(--surface);
     text-align: center;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
   }
-  .download-card h3 { font-size: 1rem; color: #8e8e90; margin-bottom: 8px; font-weight: 600; }
-  .download-card a.btn { display: inline-block; background: #1a1a1c; border: 1px solid #262627; color: #e8e8ea; padding: 10px 16px; border-radius: 6px; font-size: 0.9rem; margin-top: 6px; width: 100%; }
-  .download-card a.btn:hover { background: #262627; border-color: #63b3ed; color: #63b3ed; }
-  .size { color: #666668; font-size: 0.8rem; margin-top: 4px; display: block; }
+  .download-card:hover { border-color: var(--border-hover); transform: translateY(-4px); box-shadow: var(--shadow); }
+  .download-card h3 { font-size: 1rem; color: var(--text-dim); margin-bottom: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .download-card a.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--surface-hover); border: 1px solid var(--border); color: var(--text); padding: 14px 18px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; width: 100%; transition: background 0.2s, border-color 0.2s, color 0.2s; margin-bottom: 8px; }
+  .download-card a.btn:hover { background: var(--accent); border-color: var(--accent); color: #000; text-decoration: none; }
+  .size { color: var(--text-muted); font-size: 0.8rem; margin-top: 4px; display: block; font-weight: 500; }
 
-  .quote { font-style: italic; color: #a8a8ab; font-size: 1.1rem; margin-bottom: 40px; border-left: 3px solid #63b3ed; padding-left: 20px; }
+  /* Sections */
+  .section { padding: 120px 0; border-top: 1px solid var(--border); }
+  .section-header { max-width: 700px; margin: 0 auto 64px; text-align: center; }
+  .section-header h2 { font-size: 2.25rem; line-height: 1.2; margin-bottom: 24px; letter-spacing: -0.5px; }
+  .section-header p { font-size: 1.1rem; color: var(--text-dim); line-height: 1.8; }
 
-  .section { padding: 80px 0; border-top: 1px solid #262627; }
-  .section h2 { font-size: 2rem; margin-bottom: 48px; letter-spacing: -0.5px; }
-  .image-row { display: flex; flex-direction: column; gap: 40px; align-items: center; margin-bottom: 40px; }
-  .image-row img { max-width: 100%; border-radius: 8px; border: 1px solid #262627; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; margin-bottom: 56px; }
+  .step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 28px; }
+  .step-number { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #000; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; margin-bottom: 16px; }
+  .step h4 { font-size: 1.1rem; margin-bottom: 12px; }
+  .step p { font-size: 0.95rem; color: var(--text-dim); line-height: 1.7; }
 
-  .feature-list { list-style: none; margin-bottom: 40px; }
-  .feature-list li { color: #a8a8ab; font-size: 1rem; margin-bottom: 16px; line-height: 1.6; }
-  .feature-list li strong { color: #e8e8ea; }
+  .warn {
+    background: linear-gradient(135deg, rgba(153, 75, 17, 0.15), rgba(153, 75, 17, 0.05));
+    border: 1px solid rgba(212, 134, 50, 0.35);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 48px;
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+  .warn code { color: #f6d98d; }
 
-  code { background: #000; color: #63b3ed; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; }
+  /* Features / images */
+  .image-row { display: flex; flex-direction: column; gap: 40px; align-items: center; margin-bottom: 56px; }
+  .image-row img { max-width: 100%; width: 980px; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }
 
-  table { width: 100%; border-collapse: collapse; margin-bottom: 32px; }
-  th, td { padding: 12px 8px; text-align: left; border-bottom: 1px solid #262627; font-size: 0.9rem; }
-  th { color: #8e8e90; font-weight: 600; }
+  .code-block {
+    background: #000;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin: 40px 0;
+    overflow-x: auto;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+  .code-block.accent { color: #63b3ed; }
 
-  ol { color: #a8a8ab; margin-bottom: 32px; }
-  ol li { margin-bottom: 12px; line-height: 1.6; }
+  .details-block { margin-top: 40px; border-top: 1px solid var(--border); padding-top: 32px; }
+  details { font-size: 0.95rem; color: var(--text-dim); }
+  summary { cursor: pointer; font-weight: 700; color: var(--text); margin-bottom: 16px; }
+  summary b { color: var(--accent); }
+  details p { margin-top: 16px; line-height: 1.7; }
 
-  .footer { padding: 64px 0 40px; border-top: 1px solid #262627; font-size: 0.85rem; color: #666668; text-align: center; }
-  .footer a { color: #9a9a9c; }
-  .footer a:hover { color: #e8e8ea; }
+  /* Footer */
+  footer { padding: 96px 0 64px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem; text-align: center; }
+  footer p { margin-bottom: 24px; }
+  footer a { color: var(--text-muted); }
+  footer hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
 
-  @media (max-width: 640px) {
-    .hero h1 { font-size: 2rem; }
-    header { flex-direction: column; gap: 16px; align-items: flex-start; }
-    nav a { margin-left: 0; margin-right: 16px; margin-top: 8px; }
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.25rem; }
+    .hero p { font-size: 1.1rem; }
+    .section h2, .section-header h2 { font-size: 1.75rem; }
+    header { flex-direction: column; gap: 20px; align-items: flex-start; }
+    nav { margin-left: 0; margin-top: 12px; }
+    nav a { margin-left: 0; margin-right: 18px; margin-top: 6px; }
+    .section { padding: 80px 0; }
+    .image-row img { width: 100%; }
   }
 </style>
 </head>
@@ -91,91 +165,113 @@
 
 <section class="hero">
   <div class="container">
+    <div class="eyebrow">Open source · Native · Zero cloud</div>
     <h1>SRLI_REMOTE</h1>
-    <p><strong>The fastest remote desktop.</strong> 0.5 MB native host (macOS · Windows · Omarchy), ultra-low-latency, butter smooth, over Tailscale &amp; LAN.</p>
+    <p>The fastest remote desktop — 0.5 MB native host for macOS, Windows, and Omarchy. Ultra-low-latency, butter smooth, peer-to-peer over Tailscale or LAN.</p>
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/m4xcrk/SRLI_REMOTE/main/docs/assets/hero-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/m4xcrk/SRLI_REMOTE/main/docs/assets/hero-light.svg" />
-      <img src="https://raw.githubusercontent.com/m4xcrk/SRLI_REMOTE/main/docs/assets/hero-dark.svg" width="900" alt="SRLI_REMOTE: under-0.5 MB native macOS, Windows, and Omarchy (Arch Linux · Hyprland) remote desktop host streaming 120fps hardware HEVC via P2P WebRTC to any browser over Tailscale or LAN" />
+      <img src="https://raw.githubusercontent.com/m4xcrk/SRLI_REMOTE/main/docs/assets/hero-dark.svg" width="1000" alt="SRLI_REMOTE remote desktop streaming 120fps hardware HEVC via P2P WebRTC">
     </picture>
   </div>
 </section>
 
-<section>
+<section class="intro">
   <div class="container">
     <blockquote class="quote">
       Every modern browser already decodes hardware HEVC over WebRTC. Your devices already share an encrypted WireGuard tunnel. Yet remote desktop software still demands 100 MB Electron clients, cloud accounts, and third-party relays.<br><br>
-      <strong>SRLI_REMOTE is the missing 0.5 MB native host.</strong> Install it on macOS, Windows, or Omarchy (Arch Linux · Hyprland), open a link or scan a QR code in SRLI_REMOTE - no SRLI_REMOTE viewer app needed (in Tailscale mode, your viewing device needs tailnet access; in LAN / VPN mode, open directly).
+      <strong>SRLI_REMOTE is the missing 0.5 MB native host.</strong> Install it on macOS, Windows, or Omarchy (Arch Linux · Hyprland), open a link or scan a QR code — no SRLI_REMOTE viewer app needed.
     </blockquote>
   </div>
 </section>
 
-<section class="section">
+<section class="downloads">
   <div class="container">
-    <h2>Quick Start</h2>
-    <p>Ask your agent to install it:</p>
-    <p><code>Read https://github.com/m4xcrk/SRLI_REMOTE/SKILL.md and install SRLI_REMOTE on this machine.</code></p>
-    <p>Or, if you prefer the traditional way:</p>
-    <table>
-      <thead>
-        <tr>
-          <th>Platform</th>
-          <th>Requirements</th>
-          <th>Direct Download</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>macOS</strong></td>
-          <td>macOS 13.0+ (Apple Silicon)</td>
-          <td><a href="https://github.com/m4xcrk/SRLI_REMOTE/releases/latest">Releases</a> · <a href="https://github.com/m4xcrk/SRLI_REMOTE/releases/latest">Mirror</a></td>
-        </tr>
-        <tr>
-          <td><strong>Windows</strong></td>
-          <td>Windows 10 / 11 (x64)</td>
-          <td><a href="https://github.com/m4xcrk/SRLI_REMOTE/releases/latest/download/SRLI_REMOTE-windows-x64-setup.exe">SRLI_REMOTE-windows-x64-setup.exe</a> (0.49 MB) · <a href="https://github.com/m4xcrk/SRLI_REMOTE/releases/latest/download/SRLI_REMOTE-windows-x64.zip">Portable .zip</a></td>
-        </tr>
-        <tr>
-          <td><strong>Omarchy</strong></td>
-          <td>Arch Linux · Hyprland (x86_64)</td>
-          <td><a href="https://github.com/m4xcrk/SRLI_REMOTE/releases/latest">Releases</a> · <code>pacman -U srl_remote-*.pkg.tar.zst</code></td>
-        </tr>
-      </tbody>
-    </table>
-    <ol>
-      <li><strong>Install the host</strong> on the machine you want to control - on macOS, drag <strong>SRLI_REMOTE.app</strong> to <code>/Applications</code> and grant <strong>Screen Recording</strong> &amp; <strong>Accessibility</strong>; on Windows, run the single-file installer (see <a href="https://github.com/m4xcrk/SRLI_REMOTE/windows/README.md">windows/README.md</a>); on Omarchy (Arch Linux · Hyprland), install the <code>.pkg.tar.zst</code> package with <code>sudo pacman -U srl_remote-*.pkg.tar.zst</code> and enable the user service with <code>systemctl --user enable --now srl_remote-host.service</code>.</li>
-      <li><strong>Enable HTTPS Certificates</strong> in your <a href="https://login.tailscale.com/admin/dns">Tailscale Admin Console</a> - or switch SRLI_REMOTE to <strong>LAN / VPN</strong> mode for local networks, Headscale, NetBird, ZeroTier, or custom WireGuard.</li>
-      <li><strong>Connect</strong> by opening <code>https://<your-machine>.ts.net:7443</code> in any browser or scanning the QR code in SRLI_REMOTE - no SRLI_REMOTE viewer app needed.</li>
-    </ol>
-    <blockquote>
-      <strong>Restrictive Tailscale grants / firewalls:</strong> the web UI uses <code>tcp:7443</code>, while WebRTC media uses ephemeral peer-to-peer UDP (<code>udp:*</code>). Allow both from viewer to host so ICE does not stall at <code>checking</code>.
-    </blockquote>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <h2>Under the Hood</h2>
-    <div class="image-row">
-      <img src="https://raw.githubusercontent.com/m4xcrk/SRLI_REMOTE/main/docs/assets/arch-dark.svg" alt="SRLI_REMOTE zero-relay P2P architecture: any browser connects directly to the macOS, Windows, or Omarchy host via WebRTC DTLS/SRTP over Tailscale WireGuard or LAN with no cloud server">
-      <img src="https://raw.githubusercontent.com/m4xcrk/SRLI_REMOTE/main/docs/assets/stack-dark.svg" alt="SRLI_REMOTE zero-framework native stack: ScreenCaptureKit, DXGI, and Hyprland capture; VideoToolbox, NVENC/AMF/QSV, and VA-API HEVC encoding; and custom TailRTC without Electron or Qt">
+    <h2>Downloads</h2>
+    <div class="download-grid">
+      <div class="download-card">
+        <h3>macOS</h3>
+        <p class="size">macOS 13.0+ · Apple Silicon</p>
+        <a href="https://github.com/m4xcrk/SRLI_REMOTE/releases/latest" class="btn">Releases · Mirror</a>
+        <span class="size">0.5 MB native host</span>
+      </div>
+      <div class="download-card">
+        <h3>Windows</h3>
+        <p class="size">Windows 10 / 11 · x64</p>
+        <a href="https://github.com/m4xcrk/SRLI_REMOTE/releases/latest/download/SRLI_REMOTE-windows-x64-setup.exe" class="btn">Setup .exe (0.49 MB)</a>
+        <a href="https://github.com/m4xcrk/SRLI_REMOTE/releases/latest/download/SRLI_REMOTE-windows-x64.zip" class="btn">Portable .zip</a>
+        <span class="size">Single-file installer</span>
+      </div>
+      <div class="download-card">
+        <h3>Omarchy</h3>
+        <p class="size">Arch Linux · Hyprland · x86_64</p>
+        <a href="https://github.com/m4xcrk/SRLI_REMOTE/releases/latest" class="btn">Releases</a>
+        <span class="size"><code>pacman -U srl_remote-*.pkg.tar.zst</code></span>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <h2>CLI &amp; AI Agents</h2>
-    <p>macOS, Windows, and Omarchy ship a clean <code>srl_remote</code> CLI with plain-text output for humans and AI agents (see <a href="https://github.com/m4xcrk/SRLI_REMOTE/SKILL.md">SKILL.md</a>):</p>
-    <pre style="background:#000; padding:16px; border-radius:8px; margin:20px 0; font-size:0.85rem; overflow-x:auto; color:#63b3ed;">srl_remote start                                           # Start host silently &amp; print URL (Omarchy: srl_remote up)
-srl_remote status                                          # URL, displays, permissions, active sessions &amp; peers
-srl_remote wake &lt;peer|mac&gt;                                 # Wake a sleeping peer over LAN or Tailnet relay (macOS / Windows)
+    <div class="section-header">
+      <h2>Quick Start</h2>
+      <p>Ask your agent to install it, or follow the traditional steps below.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h4>Install the host</h4>
+        <p>Drag <strong>SRLI_REMOTE.app</strong> to <code>/Applications</code> (macOS), run the single-file installer (Windows), or install the <code>.pkg.tar.zst</code> package with <code>sudo pacman -U</code> (Omarchy).</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h4>Enable HTTPS</h4>
+        <p>Turn on HTTPS Certificates in your <a href="https://login.tailscale.com/admin/dns" target="_blank" rel="noopener">Tailscale Admin Console</a>, or use LAN / VPN mode for local networks, Headscale, NetBird, ZeroTier, or custom WireGuard.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h4>Connect</h4>
+        <p>Open <code>https://&lt;your-machine&gt;.ts.net:7443</code> in any browser or scan the QR code. No viewer app required.</p>
+      </div>
+    </div>
+    <div class="warn">
+      <strong>Restrictive Tailscale grants / firewalls:</strong> the web UI uses <code>tcp:7443</code>, while WebRTC media uses peer-to-peer UDP (<code>udp:*</code>). Allow both from viewer to host so ICE does not stall at <code>checking</code>.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Under the Hood</h2>
+      <p>Zero-relay P2P architecture with a zero-framework native stack — no Electron, no Qt.</p>
+    </div>
+    <div class="image-row">
+      <img src="https://raw.githubusercontent.com/m4xcrk/SRLI_REMOTE/main/docs/assets/arch-dark.svg" alt="SRLI_REMOTE zero-relay P2P architecture">
+      <img src="https://raw.githubusercontent.com/m4xcrk/SRLI_REMOTE/main/docs/assets/stack-dark.svg" alt="SRLI_REMOTE zero-framework native stack">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>CLI &amp; AI Agents</h2>
+      <p>Clean <code>srl_remote</code> CLI with plain-text output for humans and AI agents.</p>
+    </div>
+    <div class="code-block accent">
+srl_remote start                                           # Start host silently & print URL (Omarchy: srl_remote up)
+srl_remote status                                          # URL, displays, permissions, active sessions & peers
+srl_remote wake &lt;peer\|mac&gt;                                 # Wake a sleeping peer over LAN or Tailnet relay (macOS / Windows)
 srl_remote display add --width 1920 --height 1080 --hidpi  # Create a 2x HiDPI virtual display (macOS)
-srl_remote stop                                            # Stop host (Omarchy: systemctl --user stop srl_remote-host.service)</pre>
-    <details>
-      <summary><b>Build from source &amp; development</b></summary>
-      <br>
-      <pre style="background:#000; padding:16px; border-radius:8px; margin:20px 0; font-size:0.85rem; overflow-x:auto; color:#e8e8ea;"># macOS (Swift 5.10+ / Xcode Command Line Tools)
+srl_remote stop                                            # Stop host (Omarchy: systemctl --user stop srl_remote-host.service)
+    </div>
+    <div class="details-block">
+      <details>
+        <summary><b>Build from source &amp; development</b></summary>
+        <div class="code-block">
+# macOS (Swift 5.10+ / Xcode Command Line Tools)
 ./macos/install.sh
 open ~/Applications/SRLI_REMOTE.app
 
@@ -185,17 +281,20 @@ open ~/Applications/SRLI_REMOTE.app
 # Omarchy / Arch Linux (CMake + Ninja + Wayland + PipeWire)
 ./tailrtc/scripts/build_mbedtls_min.sh
 cmake -S linux -B linux/build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build linux/build</pre>
-      <p>See <a href="https://github.com/m4xcrk/SRLI_REMOTE/docs/DEVELOPMENT.md">docs/DEVELOPMENT.md</a> for Apple notarization (<code>macos/release.sh</code>), benchmark harness, and E2E test instructions.</p>
-    </details>
+cmake --build linux/build
+        </div>
+        <p>See <a href="https://github.com/m4xcrk/SRLI_REMOTE/blob/main/docs/DEVELOPMENT.md">docs/DEVELOPMENT.md</a> for Apple notarization (<code>macos/release.sh</code>), benchmark harness, and E2E test instructions.</p>
+      </details>
+    </div>
   </div>
 </section>
 
-<footer class="footer">
+<footer>
   <div class="container">
-    <p>If SRLI_REMOTE replaced a paid remote desktop subscription or saved you a headache, consider supporting ongoing development:</p>
+    <p>If SRLI_REMOTE replaced a paid remote desktop subscription or saved you a headache, consider supporting ongoing development.</p>
     <hr>
-    <p>Licensed under <a href="https://github.com/m4xcrk/SRLI_REMOTE/blob/main/LICENSE">AGPL-3.0</a> · <a href="https://github.com/m4xcrk/SRLI_REMOTE/blob/main/SECURITY.md">Security</a> · <a href="https://github.com/m4xcrk/SRLI_REMOTE/blob/main/THIRD_PARTY_LICENSES.md">Third-Party Licenses</a><br>Built by <a href="https://m4xcrk.github.io/">m4xcrk</a></p>
+    <p>Licensed under <a href="https://github.com/m4xcrk/SRLI_REMOTE/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0</a> · <a href="https://github.com/m4xcrk/SRLI_REMOTE/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a> · <a href="https://github.com/m4xcrk/SRLI_REMOTE/blob/main/THIRD_PARTY_LICENSES.md" target="_blank" rel="noopener">Third-Party Licenses</a><br>
+    Built by <a href="https://m4xcrk.github.io/" target="_blank" rel="noopener">m4xcrk</a></p>
   </div>
 </footer>
 
