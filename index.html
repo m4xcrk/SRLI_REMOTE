@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SRLI_REMOTE — 0.5 MB remote desktop in your browser</title>
+<title>SRLI_REMOTE — The Fastest Browser Remote Desktop over Tailscale &amp; LAN</title>
 <meta name="description" content="Open your macOS, Windows, or Omarchy desktop in any browser over Tailscale or LAN. Free & open source. No account, no viewer app, no relay server.">
 <link rel="icon" type="image/png" href="/docs/assets/logo.png">
 <style>
@@ -29,29 +29,49 @@
   .logo img { width: 32px; height: 32px; border-radius: 6px; }
   nav a { color: #9a9a9c; margin-left: 24px; font-size: 0.9rem; }
   nav a:hover { color: #e8e8ea; }
-  .hero { padding: 72px 0 64px; }
+
+  .hero { padding: 72px 0 64px; text-align: center; }
   .hero h1 { font-size: 3rem; line-height: 1.12; letter-spacing: -1px; margin-bottom: 20px; }
-  .hero p { font-size: 1.15rem; color: #a8a8ab; max-width: 640px; margin-bottom: 32px; line-height: 1.6; }
+  .hero p { font-size: 1.15rem; color: #a8a8ab; max-width: 640px; margin: 0 auto 32px; line-height: 1.6; }
+
   .download-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 40px; }
   .download-card {
     border: 1px solid #262627;
     border-radius: 10px;
     padding: 24px;
     background: #111113;
+    text-align: center;
   }
   .download-card h3 { font-size: 1rem; color: #8e8e90; margin-bottom: 8px; font-weight: 600; }
-  .download-card a.btn { display: inline-block; background: #1a1a1c; border: 1px solid #262627; color: #e8e8ea; padding: 10px 16px; border-radius: 6px; font-size: 0.9rem; margin-top: 6px; }
+  .download-card a.btn { display: inline-block; background: #1a1a1c; border: 1px solid #262627; color: #e8e8ea; padding: 10px 16px; border-radius: 6px; font-size: 0.9rem; margin-top: 6px; width: 100%; }
   .download-card a.btn:hover { background: #262627; border-color: #63b3ed; color: #63b3ed; }
-  .size { color: #666668; font-size: 0.8rem; margin-top: 4px; }
-  .all-platforms { text-align: center; margin-top: 16px; }
-  .all-platforms a { color: #9a9a9c; font-size: 0.9rem; }
-  .install-prompt { margin-top: 32px; padding: 16px 24px; border-radius: 8px; background: #111113; border: 1px solid #262627; font-size: 0.9rem; color: #a8a8ab; }
+  .size { color: #666668; font-size: 0.8rem; margin-top: 4px; display: block; }
+
+  .install-prompt { margin-top: 32px; padding: 16px 24px; border-radius: 8px; background: #111113; border: 1px solid #262627; font-size: 0.9rem; color: #a8a8ab; text-align: center; }
   .install-prompt code { background: #000; color: #63b3ed; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; }
-  .features { padding: 80px 0; border-top: 1px solid #262627; }
-  .features h2 { font-size: 2rem; margin-bottom: 48px; letter-spacing: -0.5px; }
+
+  .section { padding: 80px 0; border-top: 1px solid #262627; }
+  .section h2 { font-size: 2rem; margin-bottom: 48px; letter-spacing: -0.5px; text-align: center; }
   .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
-  .feature { color: #a8a8ab; font-size: 0.95rem; }
+  .feature { color: #a8a8ab; font-size: 0.95rem; text-align: center; }
   .feature h3 { color: #e8e8ea; font-size: 1.05rem; margin-bottom: 10px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .two-col.reverse { grid-template-columns: 1fr 1fr; }
+  .two-col h2 { font-size: 1.75rem; margin-bottom: 24px; letter-spacing: -0.5px; text-align: left; }
+  .two-col p { color: #a8a8ab; font-size: 1rem; margin-bottom: 20px; line-height: 1.6; }
+
+  .comparison-table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+  .comparison-table th, .comparison-table td { padding: 12px 8px; text-align: left; border-bottom: 1px solid #262627; font-size: 0.9rem; }
+  .comparison-table th { color: #8e8e90; font-weight: 600; }
+  .comparison-table tr:nth-child(2) td { color: #63b3ed; font-weight: 600; }
+
+  .faq { max-width: 700px; margin: 0 auto; }
+  .faq-item { border-top: 1px solid #262627; padding: 24px 0; cursor: pointer; }
+  .faq-item:first-child { border-top: none; }
+  .faq-item h3 { font-size: 1rem; color: #e8e8ea; margin-bottom: 8px; }
+  .faq-item p { color: #a8a8ab; font-size: 0.95rem; line-height: 1.6; }
+
   .footer { padding: 64px 0 40px; border-top: 1px solid #262627; font-size: 0.85rem; color: #666668; }
   .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; margin-bottom: 32px; }
   .footer-col h4 { color: #e8e8ea; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; }
@@ -60,10 +80,12 @@
   .footer-col a { color: #9a9a9c; font-size: 0.9rem; }
   .footer-col a:hover { color: #e8e8ea; }
   .footer-bottom { border-top: 1px solid #262627; padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+
   @media (max-width: 640px) {
     .hero h1 { font-size: 2rem; }
     header { flex-direction: column; gap: 16px; align-items: flex-start; }
     nav a { margin-left: 0; margin-right: 16px; margin-top: 8px; }
+    .two-col { grid-template-columns: 1fr; gap: 32px; }
   }
 </style>
 </head>
@@ -90,20 +112,20 @@
       <div class="download-card">
         <h3>macOS Host</h3>
         <a class="btn" href="https://github.com/m4xcrk/SRLI_REMOTE/releases/latest/download/SRLI_REMOTE-arm64.dmg">SRLI_REMOTE-arm64.dmg</a>
-        <div class="size">0.52 MB · Apple Silicon</div>
+        <span class="size">0.52 MB · Apple Silicon</span>
       </div>
       <div class="download-card">
         <h3>Windows Host</h3>
         <a class="btn" href="https://github.com/m4xcrk/SRLI_REMOTE/releases/latest/download/SRLI_REMOTE-windows-x64-setup.exe">SRLI_REMOTE-windows-x64-setup.exe</a>
-        <div class="size">0.49 MB · Windows 10/11</div>
+        <span class="size">0.49 MB · Windows 10/11</span>
       </div>
       <div class="download-card">
         <h3>Omarchy / Arch Linux</h3>
         <a class="btn" href="https://github.com/m4xcrk/SRLI_REMOTE/releases/latest">srl_remote-x86_64.pkg.tar.zst</a>
-        <div class="size">262 KB · Arch / Hyprland</div>
+        <span class="size">262 KB · Arch / Hyprland</span>
       </div>
     </div>
-    <div class="all-platforms"><a href="/docs#download">All platforms →</a></div>
+    <div class="all-platforms" style="text-align:center; margin-top:16px;"><a href="/docs#download" style="color:#9a9a9c; font-size:0.9rem;">All platforms →</a></div>
     <div class="install-prompt">
       <strong>Let My AI Install:</strong><br>
       <code>Read https://github.com/m4xcrk/SRLI_REMOTE/SKILL.md and install SRLI_REMOTE on this machine.</code>
@@ -111,7 +133,7 @@
   </div>
 </section>
 
-<section class="features">
+<section class="section">
   <div class="container">
     <h2>Why SRLI_REMOTE</h2>
     <div class="feature-grid">
@@ -138,6 +160,145 @@
       <div class="feature">
         <h3>Virtual displays &amp; remote unlock</h3>
         <p>HiDPI virtual displays on headless Macs; unlock Lock Screen and UAC prompts remotely.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <h2>End-to-end encrypted</h2>
+        <p>Your pixels never touch our servers. Because we don't run any. SRLI_REMOTE rides directly on your Tailscale WireGuard tailnet with end-to-end TLS and DTLS-SRTP encryption.</p>
+        <h3 style="margin-top:24px;">Any Browser</h3>
+        <p>Phone, iPad, or Laptop</p>
+        <h3 style="margin-top:24px;">Encrypted P2P Tunnel</h3>
+        <p>Direct via Tailscale or LAN · No middleman</p>
+        <h3 style="margin-top:24px;">Your Computer</h3>
+        <p>macOS · Windows · Omarchy</p>
+      </div>
+      <div style="text-align:center;">
+        <img src="/docs/assets/hero-light.svg" alt="SRLI_REMOTE preview" style="max-width:100%; border-radius:12px; border:1px solid #262627;" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Zero friction setup</h2>
+    <div style="max-width:700px; margin:0 auto; text-align:center;">
+      <p style="color:#a8a8ab; margin-bottom:32px;">From download to 120fps remote control in 60 seconds. No port forwarding, no relay configuration, no viewer installation on the device you are holding.</p>
+      <div style="background:#111113; border:1px solid #262627; border-radius:10px; padding:32px; text-align:left;">
+        <div style="margin-bottom:24px;">
+          <strong style="color:#63b3ed;">01</strong>
+          <h3 style="margin-top:8px;">Install &amp; open SRLI_REMOTE</h3>
+          <p style="color:#a8a8ab; font-size:0.9rem;">Download the < 500 KB SRLI_REMOTE app on the macOS, Windows, or Omarchy PC you want to control (with free Tailscale running, or on your LAN/WireGuard). Launch it to get your private HTTPS link and QR code automatically.</p>
+        </div>
+        <div style="margin-bottom:24px;">
+          <strong style="color:#63b3ed;">02</strong>
+          <h3 style="margin-top:8px;">Open the URL in any browser</h3>
+          <p style="color:#a8a8ab; font-size:0.9rem;">Open the link in any browser or scan the QR code on your phone or iPad - no SRLI_REMOTE viewer app needed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Scriptable by design</h2>
+    <div class="two-col reverse">
+      <div>
+        <h2>First-class CLI &amp; AI agent control</h2>
+        <p>Every action in the GUI has a clean Key: Value CLI counterpart. Inspect status, displays, sessions, and Tailnet peers, update in place, or spawn headless virtual displays over SSH or from coding agents.</p>
+        <pre style="background:#000; padding:16px; border-radius:8px; margin-top:20px; font-size:0.85rem; overflow-x:auto; color:#63b3ed;">$ srl_remote status
+Version:  2.0.0 (latest)
+URL:      https://&lt;your-machine&gt;.ts.net:7443
+Displays: #1 3024x1964@120Hz HiDPI
+Sessions: 1 active (HEVC · 120fps · Direct P2P)</pre>
+      </div>
+      <div style="text-align:center;">
+        <img src="/docs/assets/stack-light.svg" alt="SRLI_REMOTE stack" style="max-width:100%; border-radius:12px; border:1px solid #262627;" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Honest comparison</h2>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>SRLI_REMOTE</th>
+          <th>TeamViewer / AnyDesk</th>
+          <th>RustDesk</th>
+          <th>Parsec</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Pricing</td>
+          <td>100% Free &amp; Open Source</td>
+          <td>Commercial popups / $24+/mo</td>
+          <td>Free (paid Pro relay)</td>
+          <td>Free (Warp $9.99/mo)</td>
+        </tr>
+        <tr>
+          <td>Viewer installation</td>
+          <td>Zero app (any browser)</td>
+          <td>Web client (account / cloud) or app</td>
+          <td>Web client (Pro / preview) or app</td>
+          <td>Required app</td>
+        </tr>
+        <tr>
+          <td>Host package size</td>
+          <td>0.52 MB macOS / 0.49 MB Win / 262 KB Omarchy</td>
+          <td>~100-200 MB+</td>
+          <td>~20-80 MB</td>
+          <td>~25-70 MB</td>
+        </tr>
+        <tr>
+          <td>Hardware HEVC up to 120fps</td>
+          <td>Yes (macOS · Win · Omarchy)</td>
+          <td>No (office-focused FPS)</td>
+          <td>Partial / varies</td>
+          <td>Yes (native app; 4:4:4 via Warp)</td>
+        </tr>
+        <tr>
+          <td>Relay servers / accounts</td>
+          <td>None (Tailscale P2P)</td>
+          <td>Vendor cloud relay &amp; account</td>
+          <td>Self-host or public relay</td>
+          <td>Parsec cloud account</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <div class="faq-item">
+        <h3>Do I need Tailscale, or does it also work on LAN?</h3>
+        <p>Tailscale is the fastest zero-config path (automatic trusted HTTPS via Tailscale Serve and peer discovery; free for up to 100 devices). However, SRLI_REMOTE does not lock you into Tailscale - switch to LAN / VPN mode to use it on your local network, self-hosted Headscale, NetBird, ZeroTier, or any custom WireGuard / VPN.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does it work from an iPad or iPhone browser without an App Store app?</h3>
+        <p>Yes. Just open https://&lt;your-machine&gt;.ts.net:7443 in Safari or Chrome (or scan the QR code shown in SRLI_REMOTE). It includes a dedicated trackpad cursor mode, OS-aware modifier bar, and automatic viewport lift above the soft keyboard.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use SRLI_REMOTE on a headless Mac mini, Windows PC, or Omarchy box with no monitor?</h3>
+        <p>Yes! On macOS, SRLI_REMOTE natively creates HiDPI Retina virtual displays from the browser UI or via <code>srl_remote display add --width 1920 --height 1080 --hidpi</code>. On Windows, SRLI_REMOTE offers guided installation of the open-source Virtual Display Driver. On Omarchy / Arch Linux (Hyprland), pass <code>--headless</code> to create and resize virtual outputs natively.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is the app under 0.5 MB?</h3>
+        <p>SRLI_REMOTE runs on our custom pure-C WebRTC engine (TailRTC) instead of bundling libwebrtc, paired with 100% pure AppKit on macOS, native Win32/C++ on Windows, and pure C11 on Omarchy / Arch Linux: no Electron, no bundled Chromium, no third-party UI frameworks. Your existing browser is the viewer.</p>
       </div>
     </div>
   </div>
