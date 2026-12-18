@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRLI_REMOTE — 0.5 MB remote desktop in your browser</title>
+<meta name="description" content="Open your macOS, Windows, or Omarchy desktop in any browser over Tailscale or LAN. Free & open source. No account, no viewer app, no relay server.">
+<link rel="icon" type="image/png" href="/docs/assets/logo.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #0a0a0b;
+    color: #e8e8ea;
+    line-height: 1.5;
+  }
+  a { color: #63b3ed; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0;
+    border-bottom: 1px solid #262627;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.5px; }
+  .logo img { width: 32px; height: 32px; border-radius: 6px; }
+  nav a { color: #9a9a9c; margin-left: 24px; font-size: 0.9rem; }
+  nav a:hover { color: #e8e8ea; }
+  .hero { padding: 72px 0 64px; }
+  .hero h1 { font-size: 3rem; line-height: 1.12; letter-spacing: -1px; margin-bottom: 20px; }
+  .hero p { font-size: 1.15rem; color: #a8a8ab; max-width: 640px; margin-bottom: 32px; line-height: 1.6; }
+  .download-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 40px; }
+  .download-card {
+    border: 1px solid #262627;
+    border-radius: 10px;
+    padding: 24px;
+    background: #111113;
+  }
+  .download-card h3 { font-size: 1rem; color: #8e8e90; margin-bottom: 8px; font-weight: 600; }
+  .download-card a.btn { display: inline-block; background: #1a1a1c; border: 1px solid #262627; color: #e8e8ea; padding: 10px 16px; border-radius: 6px; font-size: 0.9rem; margin-top: 6px; }
+  .download-card a.btn:hover { background: #262627; border-color: #63b3ed; color: #63b3ed; }
+  .size { color: #666668; font-size: 0.8rem; margin-top: 4px; }
+  .all-platforms { text-align: center; margin-top: 16px; }
+  .all-platforms a { color: #9a9a9c; font-size: 0.9rem; }
+  .install-prompt { margin-top: 32px; padding: 16px 24px; border-radius: 8px; background: #111113; border: 1px solid #262627; font-size: 0.9rem; color: #a8a8ab; }
+  .install-prompt code { background: #000; color: #63b3ed; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; }
+  .features { padding: 80px 0; border-top: 1px solid #262627; }
+  .features h2 { font-size: 2rem; margin-bottom: 48px; letter-spacing: -0.5px; }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
+  .feature { color: #a8a8ab; font-size: 0.95rem; }
+  .feature h3 { color: #e8e8ea; font-size: 1.05rem; margin-bottom: 10px; }
+  .footer { padding: 64px 0 40px; border-top: 1px solid #262627; font-size: 0.85rem; color: #666668; }
+  .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; margin-bottom: 32px; }
+  .footer-col h4 { color: #e8e8ea; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 8px; }
+  .footer-col a { color: #9a9a9c; font-size: 0.9rem; }
+  .footer-col a:hover { color: #e8e8ea; }
+  .footer-bottom { border-top: 1px solid #262627; padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 2rem; }
+    header { flex-direction: column; gap: 16px; align-items: flex-start; }
+    nav a { margin-left: 0; margin-right: 16px; margin-top: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="/docs/assets/logo.png" alt="SRLI_REMOTE">
+    <div>SRLI_REMOTE</div>
+  </div>
+  <nav>
+    <a href="/docs">Docs</a>
+    <a href="/blog">Blog</a>
+    <a href="https://github.com/m4xcrk/SRLI_REMOTE/releases">Releases</a>
+    <a href="https://github.com/m4xcrk/SRLI_REMOTE">GitHub</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>0.5 MB remote desktop,<br>in your browser.</h1>
+    <p>Open your macOS, Windows, or Omarchy desktop in any browser over <a href="/docs">Tailscale</a> or LAN. Free &amp; open source. No account, no viewer app, no relay server.</p>
+    <div class="download-grid">
+      <div class="download-card">
+        <h3>macOS Host</h3>
+        <a class="btn" href="https://github.com/m4xcrk/SRLI_REMOTE/releases/latest/download/SRLI_REMOTE-arm64.dmg">SRLI_REMOTE-arm64.dmg</a>
+        <div class="size">0.52 MB · Apple Silicon</div>
+      </div>
+      <div class="download-card">
+        <h3>Windows Host</h3>
+        <a class="btn" href="https://github.com/m4xcrk/SRLI_REMOTE/releases/latest/download/SRLI_REMOTE-windows-x64-setup.exe">SRLI_REMOTE-windows-x64-setup.exe</a>
+        <div class="size">0.49 MB · Windows 10/11</div>
+      </div>
+      <div class="download-card">
+        <h3>Omarchy / Arch Linux</h3>
+        <a class="btn" href="https://github.com/m4xcrk/SRLI_REMOTE/releases/latest">srl_remote-x86_64.pkg.tar.zst</a>
+        <div class="size">262 KB · Arch / Hyprland</div>
+      </div>
+    </div>
+    <div class="all-platforms"><a href="/docs#download">All platforms →</a></div>
+    <div class="install-prompt">
+      <strong>Let My AI Install:</strong><br>
+      <code>Read https://github.com/m4xcrk/SRLI_REMOTE/SKILL.md and install SRLI_REMOTE on this machine.</code>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <h2>Why SRLI_REMOTE</h2>
+    <div class="feature-grid">
+      <div class="feature">
+        <h3>Browser viewer, no app</h3>
+        <p>Works instantly in Chrome, Safari, Edge, and mobile browsers. Clicking Connect spawns a clean frameless window automatically.</p>
+      </div>
+      <div class="feature">
+        <h3>Hardware HEVC up to 120fps</h3>
+        <p>Native VideoToolbox on Apple Silicon, NVENC / AMF / QuickSync on Windows, VA-API on Omarchy.</p>
+      </div>
+      <div class="feature">
+        <h3>Zero-relay, end-to-end encrypted</h3>
+        <p>P2P over Tailscale WireGuard or your LAN. No cloud account, no third-party relay, no telemetry.</p>
+      </div>
+      <div class="feature">
+        <h3>Clipboard sync &amp; file drop</h3>
+        <p>Paste text seamlessly. Drag files into the viewer to drop onto Downloads, Desktop, or Clipboard.</p>
+      </div>
+      <div class="feature">
+        <h3>Scriptable CLI</h3>
+        <p>Clean plain-text CLI for status, displays, sessions, virtual displays, and AI agent control.</p>
+      </div>
+      <div class="feature">
+        <h3>Virtual displays &amp; remote unlock</h3>
+        <p>HiDPI virtual displays on headless Macs; unlock Lock Screen and UAC prompts remotely.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="/docs">Docs</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="https://github.com/m4xcrk/SRLI_REMOTE/releases">Releases</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Open Source</h4>
+        <ul>
+          <li><a href="https://github.com/m4xcrk/SRLI_REMOTE">GitHub</a></li>
+          <li><a href="https://github.com/m4xcrk/SRLI_REMOTE/blob/main/LICENSE">AGPL-3.0 License</a></li>
+          <li><a href="https://github.com/m4xcrk/SRLI_REMOTE/SKILL.md">SKILL.md</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="https://github.com/m4xcrk/SRLI_REMOTE/issues">Issues</a></li>
+          <li><a href="https://github.com/m4xcrk/SRLI_REMOTE/discussions">Discussions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 SRLI_REMOTE. Licensed under <a href="https://github.com/m4xcrk/SRLI_REMOTE/blob/main/LICENSE">AGPL-3.0</a>. Built by <a href="https://m4xcrk.github.io/">m4xcrk</a>.</div>
+      <div>Not affiliated with Tailscale Inc.</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

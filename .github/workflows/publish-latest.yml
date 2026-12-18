@@ -1,0 +1,61 @@
+name: Publish latest.json
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  pages: write
+
+jobs:
+  publish-latest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Get release info
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ github.event.release.tag_name }}"
+          VERSION="${TAG#v}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Download release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p release-artifacts
+          gh release download "${{ steps.release.outputs.tag }}" --dir release-artifacts --clobber
+          ls -la release-artifacts
+
+      - name: Generate latest.json
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          TAG: ${{ steps.release.outputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p updates-site
+          node scripts/generate-latest-json.mjs \
+            --version "$VERSION" \
+            --tag "$TAG" \
+            --repo "$REPO" \
+            --artifacts-dir release-artifacts \
+            --output updates-site/latest.json
+          cat updates-site/latest.json
+
+      - name: Copy index.html into updates-site
+        run: cp index.html updates-site/index.html 2>/dev/null || true
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./updates-site
+          publish_branch: gh-pages
+          force_orphan: true
+          user_name: 'github-actions[bot]'
+          user_email: '41898282+github-actions[bot]@users.noreply.github.com'

@@ -561,6 +561,10 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy updates-site --project-name=${{ secrets.CLOUDFLARE_UPDATES_PROJECT || 'srl_remote-updates' }} --branch=main
 
+      - name: Copy index.html into updates-site for GitHub Pages
+        if: needs.meta.outputs.windows_signing == 'signpath'
+        run: cp index.html updates-site/index.html 2>/dev/null || true
+
       - name: Deploy latest.json to GitHub Pages
         if: needs.meta.outputs.windows_signing == 'signpath'
         uses: peaceiris/actions-gh-pages@v4
